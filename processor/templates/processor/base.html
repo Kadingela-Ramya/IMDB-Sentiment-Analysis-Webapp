@@ -1,0 +1,30 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}IMDB Text Processing{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'processor/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>IMDB Text Processing</h1>
+        <p>Text Processing and Exploratory Text Analysis using NLP</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'analysis' %}">Analysis</a>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>IMDB Movie Review Text Processing Project</p>
+    </footer>
+</body>
+</html>

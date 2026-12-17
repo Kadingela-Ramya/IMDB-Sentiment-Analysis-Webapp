@@ -1,0 +1,48 @@
+
+{% extends 'processor/base.html' %}
+
+{% block title %}Text Analysis{% endblock %}
+
+{% block content %}
+
+<h2>Exploratory Text Analysis</h2>
+
+<section>
+    <h3>Word Frequency Analysis</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Word</th>
+                <th>Frequency</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for word, frequency in top_words %}
+            <tr>
+                <td>{{ word }}</td>
+                <td>{{ frequency }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No word frequency data available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section>
+   <h3>Word Cloud Visualization</h3>
+
+    {% if wordcloud_image %}
+        <img src="{{ wordcloud_image }}" alt="Word Cloud">
+    {% else %}
+        <p>Please submit a movie review first to generate the word cloud.</p>
+    {% endif %}
+</section>
+
+<a href="{% url 'home' %}">Back to Home</a>
+
+{% endblock %}

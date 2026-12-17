@@ -1,0 +1,31 @@
+
+{% extends 'processor/base.html' %}
+
+{% block title %}Home - IMDB Text Processing{% endblock %}
+
+{% block content %}
+
+<section>
+    <h2>Movie Review Text Processing</h2>
+
+    <p>
+        Enter a movie review below to perform NLP text processing
+        operations such as cleaning, tokenization and lemmatization.
+    </p>
+
+    <form method="POST" action="{% url 'home' %}">
+        {% csrf_token %}
+
+        <textarea
+            name="review"
+            rows="10"
+            placeholder="Enter your movie review here..."
+            required>{{ review|default:'' }}</textarea>
+
+        <br><br>
+
+        <button type="submit">Process Text</button>
+    </form>
+</section>
+
+{% endblock %}

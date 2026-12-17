@@ -1,0 +1,67 @@
+
+{% extends 'processor/base.html' %}
+
+{% block title %}Processing Results{% endblock %}
+
+{% block content %}
+
+<h2>Text Processing Results</h2>
+
+<section>
+    <h3>Original Review</h3>
+    <p>{{ review }}</p>
+
+    <h3>Cleaned Text</h3>
+    <p>{{ cleaned_text }}</p>
+
+    <h3>Tokenized Words</h3>
+    <p>{{ tokens }}</p>
+
+    <h3>Stopword Removed Text</h3>
+    <p>{{ filtered_words }}</p>
+
+    <h3>Stemming</h3>
+    <p>{{ stemmed_words }}</p>
+
+    <h3>Lemmatization</h3>
+    <p>{{ lemmatized_words }}</p>
+
+    <h3>Bag of Words (BoW)</h3>
+    <table>
+        <tr>
+            <th>Word</th>
+            <th>Frequency</th>
+        </tr>
+        {% for word, frequency in bow_results %}
+        <tr>
+            <td>{{ word }}</td>
+            <td>{{ frequency }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>TF-IDF Analysis</h3>
+    <table>
+        <tr>
+            <th>Word</th>
+            <th>TF-IDF Score</th>
+        </tr>
+        {% for word, score in tfidf_results %}
+        <tr>
+            <td>{{ word }}</td>
+            <td>{{ score|floatformat:4 }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Sentiment Analysis</h3>
+    <p>
+        Predicted Sentiment:
+        <strong>{{ sentiment|title }}</strong>
+    </p>
+
+</section>
+
+<a href="{% url 'home' %}">Process Another Review</a>
+
+{% endblock %}
